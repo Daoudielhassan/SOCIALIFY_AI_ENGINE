@@ -1,0 +1,86 @@
+# 🐳 Docker Ignore File for Socialify AI Engine
+# Optimizes build context and reduces image size
+
+# Version control
+.git
+.gitignore
+.github
+
+# Documentation
+*.md
+docs/
+LICENSE
+
+# Keep requirements.txt for container build
+!requirements.txt
+
+# Development files
+.vscode
+.idea
+*.log
+.env*
+!.env.example
+
+# Python cache and virtual environments
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+
+# Jupyter notebooks
+*.ipynb
+.ipynb_checkpoints
+
+
+
+# Model artifacts (unless needed)
+models/*/pytorch_model.bin
+models/*/tf_model.h5
+wandb/
+mlruns/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Docker files (avoid recursion)
+.dockerignore
+
+# Deployment scripts (not needed in container)
+deploy*.sh
+deploy*.ps1
+docker-build-push.*
+quick-docker-deploy.*
+
+
+# Test files
+tests/
+*_test.py
+test_*.py
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Large binaries
+*.bin
+*.h5
+*.onnx
+*.tflite

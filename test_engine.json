@@ -1,0 +1,221 @@
+{
+  "test_cases": [
+    {
+      "test_id": "urgent_business_email",
+      "description": "High priority business communication",
+      "input": {
+        "message": "URGENT: The client meeting has been moved to tomorrow at 9 AM. We need the quarterly reports ready before then. Please confirm your attendance immediately.",
+        "sender": "john.doe@company.com",
+        "subject": "URGENT: Client Meeting Rescheduled - Action Required",
+        "timestamp": "2025-08-03T14:30:00Z"
+      },
+      "expected_priority": "high",
+      "expected_confidence": "> 0.8"
+    },
+    {
+      "test_id": "casual_social_message",
+      "description": "Low priority social communication",
+      "input": {
+        "message": "Hey! Just wanted to share this funny meme I found. Hope you're having a great day! 😄",
+        "sender": "friend@gmail.com",
+        "subject": "Funny Meme to Brighten Your Day",
+        "timestamp": "2025-08-03T15:45:00Z"
+      },
+      "expected_priority": "low",
+      "expected_confidence": "> 0.7"
+    },
+    {
+      "test_id": "deadline_reminder",
+      "description": "Medium-high priority deadline notification",
+      "input": {
+        "message": "Reminder: The project proposal is due this Friday. Please review the attached documents and let me know if you have any questions.",
+        "sender": "manager@workplace.com",
+        "subject": "Project Proposal Due Friday - Review Required",
+        "timestamp": "2025-08-03T10:15:00Z"
+      },
+      "expected_priority": "medium",
+      "expected_confidence": "> 0.6"
+    },
+    {
+      "test_id": "system_alert",
+      "description": "Critical system notification",
+      "input": {
+        "message": "CRITICAL ALERT: Server downtime detected. Immediate action required to restore services. Contact IT support team immediately.",
+        "sender": "alerts@monitoring.com",
+        "subject": "CRITICAL: Server Downtime Alert",
+        "timestamp": "2025-08-03T16:20:00Z"
+      },
+      "expected_priority": "high",
+      "expected_confidence": "> 0.9"
+    },
+    {
+      "test_id": "newsletter_subscription",
+      "description": "Low priority marketing content",
+      "input": {
+        "message": "Check out our latest deals and offers! Summer sale is now live with up to 50% off on selected items. Shop now!",
+        "sender": "marketing@retailstore.com",
+        "subject": "Summer Sale - Up to 50% Off!",
+        "timestamp": "2025-08-03T12:00:00Z"
+      },
+      "expected_priority": "low",
+      "expected_confidence": "> 0.8"
+    },
+    {
+      "test_id": "meeting_invitation",
+      "description": "Medium priority meeting request",
+      "input": {
+        "message": "You're invited to the weekly team standup meeting on Wednesday at 2 PM. We'll discuss project updates and next steps.",
+        "sender": "teamlead@company.com",
+        "subject": "Weekly Team Standup - Wednesday 2 PM",
+        "timestamp": "2025-08-03T09:30:00Z"
+      },
+      "expected_priority": "medium",
+      "expected_confidence": "> 0.7"
+    },
+    {
+      "test_id": "security_warning", 
+      "description": "High priority security alert",
+      "input": {
+        "message": "SECURITY ALERT: Suspicious login attempt detected from unknown location. Please verify your account and change your password immediately.",
+        "sender": "security@platform.com",
+        "subject": "SECURITY ALERT: Suspicious Login Detected",
+        "timestamp": "2025-08-03T17:45:00Z"
+      },
+      "expected_priority": "high",
+      "expected_confidence": "> 0.85"
+    },
+    {
+      "test_id": "appointment_confirmation",
+      "description": "Medium priority appointment reminder",
+      "input": {
+        "message": "This is a confirmation for your appointment tomorrow at 3 PM. Please arrive 15 minutes early and bring the required documents.",
+        "sender": "appointments@clinic.com",
+        "subject": "Appointment Confirmation - Tomorrow 3 PM",
+        "timestamp": "2025-08-03T11:20:00Z"
+      },
+      "expected_priority": "medium",
+      "expected_confidence": "> 0.6"
+    },
+    {
+      "test_id": "birthday_wishes",
+      "description": "Low priority personal message",
+      "input": {
+        "message": "Happy Birthday! 🎉 Hope you have a wonderful day filled with joy and celebration. Looking forward to celebrating with you soon!",
+        "sender": "family@example.com",
+        "subject": "Happy Birthday! 🎂",
+        "timestamp": "2025-08-03T08:00:00Z"
+      },
+      "expected_priority": "low",
+      "expected_confidence": "> 0.7"
+    },
+    {
+      "test_id": "financial_statement",
+      "description": "Medium-high priority financial notification",
+      "input": {
+        "message": "Your monthly statement is now available. Please review your account activity and report any discrepancies within 30 days.",
+        "sender": "statements@bank.com",
+        "subject": "Monthly Account Statement Available",
+        "timestamp": "2025-08-03T13:15:00Z"
+      },
+      "expected_priority": "medium",
+      "expected_confidence": "> 0.6"
+    }
+  ],
+  "batch_test": {
+    "description": "Multiple messages for batch processing",
+    "messages": [
+      {
+        "id": "msg_001",
+        "content": "Emergency: Production server is down. All hands on deck!",
+        "metadata": {
+          "sender": "devops@company.com",
+          "timestamp": "2025-08-03T18:00:00Z"
+        }
+      },
+      {
+        "id": "msg_002", 
+        "content": "Thanks for the coffee recommendation! I'll try that place next week.",
+        "metadata": {
+          "sender": "colleague@work.com",
+          "timestamp": "2025-08-03T14:20:00Z"
+        }
+      },
+      {
+        "id": "msg_003",
+        "content": "Please submit your timesheet by end of day. Payroll processing starts tomorrow.",
+        "metadata": {
+          "sender": "hr@company.com",
+          "timestamp": "2025-08-03T16:30:00Z"
+        }
+      }
+    ]
+  },
+  "api_test_scenarios": {
+    "health_check": {
+      "endpoint": "/health",
+      "method": "GET",
+      "expected_status": 200
+    },
+    "predict_single": {
+      "endpoint": "/predict",
+      "method": "POST",
+      "payload": {
+        "message": "URGENT: Please review the attached contract by EOD. Client needs response first thing Monday morning."
+      },
+      "expected_fields": ["priority", "confidence", "reasoning"]
+    },
+    "predict_batch": {
+      "endpoint": "/predict/batch",
+      "method": "POST", 
+      "payload": {
+        "messages": [
+          "Meeting scheduled for 2 PM tomorrow in conference room A.",
+          "CRITICAL: Database backup failed. Immediate attention required!",
+          "Happy weekend! See you on Monday."
+        ]
+      },
+      "expected_fields": ["predictions"]
+    }
+  },
+  "edge_cases": {
+    "empty_message": {
+      "input": "",
+      "description": "Test handling of empty message"
+    },
+    "very_long_message": {
+      "input": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "description": "Test handling of very long message (>500 words)"
+    },
+    "special_characters": {
+      "input": "🚨 URGENT 🚨 Server alert!!! ⚠️ Action needed NOW! #critical @team",
+      "description": "Test handling of emojis and special characters"
+    },
+    "mixed_languages": {
+      "input": "Urgent: El servidor está caído. Server is down. 緊急事態です。",
+      "description": "Test handling of mixed language content"
+    },
+    "html_content": {
+      "input": "<html><body><h1>URGENT</h1><p>Please <strong>review</strong> this immediately!</p></body></html>",
+      "description": "Test handling of HTML content"
+    }
+  },
+  "performance_test": {
+    "description": "Load testing configuration",
+    "concurrent_requests": 10,
+    "total_requests": 100,
+    "sample_messages": [
+      "Quick question about the meeting agenda.",
+      "URGENT: System failure detected!",
+      "Thanks for your help with the project.",
+      "Reminder: Deadline is tomorrow.",
+      "Happy birthday! Hope you have a great day!"
+    ]
+  },
+  "metadata": {
+    "version": "1.0",
+    "created": "2025-08-03T18:00:00Z",
+    "description": "Comprehensive test suite for Socialify AI Engine",
+    "priority_levels": ["low", "medium", "high"],
+    "confidence_threshold": 0.5
+  }
+}
